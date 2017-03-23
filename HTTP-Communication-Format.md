@@ -17,6 +17,6 @@ If you are using a MultiWorld plugin (such as Multiverse-Core), you can download
 If you are not using multiple worlds, you'll want to use Minecraft's default names: `world`, `world_nether`, and `world_the_end`.
 
 ## To download a single chunk
-`GET http://<serverURL>/chunk/<worldName>/<x>/<z>`
+`GET http://<serverURL>/chunk/<worldName>/<x>/<z>` (Do not include <>)
 
 Where worldName is the name of the world, and X and Z are the coordinates of the chunk. A chunk will return the entire Y-axis from bedrock to sky.
