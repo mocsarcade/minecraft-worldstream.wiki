@@ -33,5 +33,5 @@ The range of chunks you download will be the rectangular area from (x1, z1) to (
 This will return the entire world, including all loaded and unloaded chunks.
 **This is HIGHLY not recommended, especially with larger worlds. Download chunks individually if people are on the server.**
 
-##Performance issues with large exports
+## Performance issues with large exports
 WorldStream exports areas one chunk at a time. For each chunk, this is a fairly labor-intensive process involving reading and filtering block data. During this process, the server may stop responding briefly. In the case of a single-chunk or small-area export, this will only take a few seconds. However, for larger areas, the server lag will be noticeable and may cause players to disconnect due to timeouts. If you must export a large area in one go, make sure no one is on the server.
