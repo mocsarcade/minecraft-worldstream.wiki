@@ -20,3 +20,18 @@ If you are not using multiple worlds, you'll want to use Minecraft's default nam
 `GET http://<serverURL>/chunk/<worldName>/<x>/<z>` (Do not include <>)
 
 Where worldName is the name of the world, and X and Z are the coordinates of the chunk. A chunk will return the entire Y-axis from bedrock to sky.
+
+## To download an area
+`GET http://<serverURL>/area/<worldname>/<x1>/<z1>/<x2>/<z2>`
+
+The range of chunks you download will be the rectangular area from (x1, z1) to (x2, z2).
+**Downloading entire areas at once is not recommended, as it may cause performance issues with the server.**
+
+## To download an entire world
+`GET http://<serverURL>/world/`
+
+This will return the entire world, including all loaded and unloaded chunks.
+**This is HIGHLY not recommended, especially with larger worlds. Download chunks individually if people are on the server.**
+
+##Performance issues with large exports
+WorldStream exports areas one chunk at a time. For each chunk, this is a fairly labor-intensive process involving reading and filtering block data. During this process, the server may stop responding briefly. In the case of a single-chunk or small-area export, this will only take a few seconds. However, for larger areas, the server lag will be noticeable and may cause players to disconnect due to timeouts. If you must export a large area in one go, make sure no one is on the server.
