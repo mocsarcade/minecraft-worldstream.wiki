@@ -10,3 +10,16 @@ When an entire world is exported (not recommended - see HTTP API for more), the 
 ]
 }
 ```
+
+## Chunk Format
+```
+{
+"position": {"x":0, "z":0},
+"blocks": [
+
+],
+"entities": [
+
+]
+}
+```
