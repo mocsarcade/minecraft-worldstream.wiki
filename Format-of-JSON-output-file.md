@@ -64,3 +64,19 @@ For chests, the `chest-half` attribute identifies the left or right half of a do
 ### Growth
 `"growth": 2,`  
 For crops, this attribute represents the current stage of growth, where 0 is newly planted. Different crops have different numbers of growth stages, but the maximum is 7 (Wheat).
+
+### Luminance
+`"luminance": 4,`  
+Any block that gives off light will have its default light intensity listed in its block data. This value ranges from 0 (no light) to 16 (max light level.)
+
+### Open
+`"open": false,`  
+For doors, trapdoors, and fence gates, the `open` value represents whether the door is open or closed. **Note that an open door and a door rotate 90 degrees are not identical.**
+
+### Hinge
+`"hinge:" "left",`  
+For doors, this property identifies which side of the door the hinge is on. This is important for double doors.
+
+### Connectors
+`"connectors": {"n", "s", "e", "w"},`  
+For fences, iron bars, wiring, and glass panes, this property shows which sides of the block are connected to an adjacent solid block. If the block is freely standing, this will appear as an empty set `{}`.
