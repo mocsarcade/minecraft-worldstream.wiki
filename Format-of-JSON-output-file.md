@@ -12,6 +12,7 @@ When an entire world is exported (not recommended - see HTTP API for more), the 
 ```
 
 ## Chunk Format
+When exporting a single chunk or an area of chunks, the resultant JSON will contain one or more "chunk" section, formatted as follows.
 ```
 {
 "position": {"x":0, "z":0},
@@ -23,3 +24,17 @@ When an entire world is exported (not recommended - see HTTP API for more), the 
 ]
 }
 ```
+
+## Block Data
+
+For each block in a chunk, there will be several block data and metadata values. For a complete list, see below.
+
+### Basic Block (No Metadata)
+All blocks will contain at least these values. x, y, and z positional values are **relative to the world origin, not the chunk.""
+```
+{
+"position": {"x":0, "y":0, "Z":0},
+"type": "COBBLESTONE",
+},
+```
+
