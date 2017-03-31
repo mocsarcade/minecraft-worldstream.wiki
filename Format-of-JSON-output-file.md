@@ -56,5 +56,9 @@ For blocks that can be oriented in multiple directions. the `rotation` value wil
 For stairs blocks, the `shape` attribute identifies the type of stairs. This value can either be `STRAIGHT`, `OUTER_CORNER`, or `INNER_CORNER`.
 
 ### Half
-`"half": "TOP",`
-For objects that occupy multiple spaces, such as beds and doors, the `half` attribute differentiates the top half from the bottom half.
+`"half": "TOP",`  
+For objects that occupy multiple spaces, such as beds and doors, the `half` attribute differentiates the top half from the bottom half.  
+`"chest-half": "LEFT",`  
+For chests, the `chest-half` attribute identifies the left or right half of a double chest. If the chest is a single, this attribute will be set to `"SINGLE"`.
+
+### Growth
