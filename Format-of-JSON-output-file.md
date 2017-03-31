@@ -62,3 +62,5 @@ For objects that occupy multiple spaces, such as beds and doors, the `half` attr
 For chests, the `chest-half` attribute identifies the left or right half of a double chest. If the chest is a single, this attribute will be set to `"SINGLE"`.
 
 ### Growth
+`"growth": 2,`
+For crops, this attribute represents the current stage of growth, where 0 is newly planted. Different crops have different numbers of growth stages, but the maximum is 7 (Wheat).
