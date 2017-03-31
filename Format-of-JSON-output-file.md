@@ -29,7 +29,7 @@ When exporting a single chunk or an area of chunks, the resultant JSON will cont
 
 For each block in a chunk, there will be several block data and metadata values. For a complete list, see below.
 
-### Basic Block (No Metadata)
+## Basic Block (No Metadata)
 All blocks will contain at least these values. x, y, and z positional values are **relative to the world origin, not the chunk.""
 ```
 {
@@ -38,3 +38,9 @@ All blocks will contain at least these values. x, y, and z positional values are
 },
 ```
 
+## Metadata Values
+Certain blocks will have additional data depending on their possible states.
+
+### Variant
+`"variant":"BLUE",`
+This value appears on blocks where the same `type` string is used for multiple variants of the same block, such as wool.
