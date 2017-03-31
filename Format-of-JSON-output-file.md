@@ -49,4 +49,12 @@ This value appears on blocks where the same `type` string is used for multiple v
 `"rotation": {"h":90}`  
 `"rotation": {"v":180}`  
 `"rotation": {"h":270, "v":0}`  
-For blocks that can be oriented in multiple directions. the `rotation` value will have either an h (horizontal) rotation angle, v (vertical) rotation, or both.
+For blocks that can be oriented in multiple directions. the `rotation` value will have either an h (horizontal) rotation angle, v (vertical) rotation, or both. 'h' value ranges from 0 to 270. 'v' value ranges from 0 to 180 (inverted).
+
+### Shape
+`"shape": "STRAIGHT",`  
+For stairs blocks, the `shape` attribute identifies the type of stairs. This value can either be `STRAIGHT`, `OUTER_CORNER`, or `INNER_CORNER`.
+
+### Half
+`"half": "TOP",`
+For objects that occupy multiple spaces, such as beds and doors, the `half` attribute differentiates the top half from the bottom half.
