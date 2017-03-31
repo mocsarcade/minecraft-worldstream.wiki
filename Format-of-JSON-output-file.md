@@ -42,5 +42,11 @@ All blocks will contain at least these values. x, y, and z positional values are
 Certain blocks will have additional data depending on their possible states.
 
 ### Variant
-`"variant":"BLUE",`
+`"variant":"BLUE",`  
 This value appears on blocks where the same `type` string is used for multiple variants of the same block, such as wool.
+
+### Rotation
+`"rotation": {"h":90}`  
+`"rotation": {"v":180}`  
+`"rotation": {"h":270, "v":0}`  
+For blocks that can be oriented in multiple directions. the `rotation` value will have either an h (horizontal) rotation angle, v (vertical) rotation, or both.
