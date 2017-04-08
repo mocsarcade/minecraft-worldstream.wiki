@@ -17,5 +17,5 @@ You can send a setup message to the server at any time to change the world or ar
 `user=WorldStreamer,world=world`  
 When X and Z are not specified, you will receive updates for the entire world.  
 
-`user=WorldStreamer,world=lobby,x=0,z=0`
+`user=WorldStreamer,world=lobby,x=0,z=0`  
 This user will receive updates for the chunk at `(0, 0)` in the world `lobby`.
