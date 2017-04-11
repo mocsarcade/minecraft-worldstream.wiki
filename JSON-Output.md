@@ -13,7 +13,7 @@ WorldStream represents a world as follows:
 
 ## Chunk Format
 WorldStream represents a chunk as follows:
-```
+```js
 {
 "position": {"x":0, "z":0},
 "blocks": [
@@ -32,7 +32,7 @@ WorldStream represents a block in the following format:
 ### Basic Block (No Metadata)
 All blocks will contain at least these values. x, y, and z positional values are **relative to the world origin, not the chunk.**  
 `type` is the block's type ID. If the block has a subtype/variant, it will be separated by an underscore. (In the example below, `5_1` represents ID 5 (Wooden planks), variant 1 (Spruce).  
-```
+```js
 {
 "position": {"x":0, "y":0, "Z":0},
 "type": "5_1",
@@ -43,13 +43,13 @@ All blocks will contain at least these values. x, y, and z positional values are
 Certain blocks will have additional data depending on their possible states.
 
 #### Directional blocks
-```
+```js
 "rotation": {"h":0, "v":0},
 ```  
 Blocks which have rotation will have this value added to their JSON. `h` represents horizontal rotation (on the XZ-plane), and `v` represents vertical rotation (on the YZ-plane). Between these two, we can achieve all possible orientations of directional blocks. This includes (but is not limited to) wooden logs, doors, slabs, redstone components, and stairs.
 
 #### Doors
-```
+```js
 "half": "top",
 "hinge": "left",
 "open": "false",
@@ -57,9 +57,27 @@ Blocks which have rotation will have this value added to their JSON. `h` represe
 Doors have three values to describe their state, in addition to rotation. `half` describes whether the door is the top or bottom half of the two-block object that makes up the door. `hinge` describes the side of the door the hinge is on (left or right, relative to a player facing the outward side of the door). `open` represents whether or not the door is open.
 
 #### Beds
-```
+```js
 "half": "bottom",
 ```
 Beds, like doors, are made up of two blocks, and will have a `half` property to indicate the top (head) half, or the bottom (foot) half.  
 
 #### Signs
+```js
+"text": ["this", "is", "a", "sign"],
+```
+Signs have XZ-rotation, as well as four lines of text. WorldStream represents each line of the sign as an element of an array.
+
+#### Torches
+```js
+"standing": "false",
+```
+Torches (including redstone torches) will show `standing` as true whenever they are attached to the block below them. Torches also have XZ-rotation to denote the direction of the wall they attach to. Rotation will still be present with standing torches, but is irrelevant.
+
+#### Crops
+```js
+"growth": 3,
+```
+Crops will have a `growth` value, which is an integer ranging from 0 to 7 to indicate the number of growth stages progressed through. 0 is newly-planted, up to 7 being fully-grown for wheat, and 3 being fully-grown for every other crop.
+
+## Entity Format
