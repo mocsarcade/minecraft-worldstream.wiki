@@ -15,3 +15,11 @@ This usually happens when there is already something running on the selected por
 #### On startup: java.lang.NoClassDefFoundError: com.sun.net.httpserver.HttpServer.
 This means you are running Spigot in a Java environment that does not include the Sun HTTP component library. WorldStream uses an HTTP Server that may not be included in all Java releases. To resolve this, run Spigot using an official Oracle Java JRE.
 
+#### On startup: java.lang.NoClassDefFoundError: org.java_websocket.WebSocket.
+You most likely built WorldStream yourself, and did not copy the correct JAR from Maven's `target` folder. Make sure you get the file labeled `jar-with-dependencies`, as the other file does not include the necessary server library to run WebSockets.
+
+#### The WebSocket streaming server fails to start, and shows as "Stopped" in red on the info screen.
+This usually happens when there is already something running on the port you chose for streaming (8080 by default). Choose a different port number in your config file.
+
+#### I am not receiving any updates from a WebSockets connection.
+After opening the WebSockets connection, you must first send a setup message to specify your username and the area you want to stream. See Streaming via WebSockets for more information on this. If you have already sent a setup message, double-check that it was formatted properly.
