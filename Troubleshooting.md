@@ -11,3 +11,7 @@ First, double-check that the HTTP server is enabled in your config file, and tha
 
 #### The HTTP server fails to start, and shows as "Stopped" in red on the info screen.  
 This usually happens when there is already something running on the selected port for HTTP (80 by default). If you have Skype installed, it likes to occupy port 80. Try using a different port number. If that doesn't solve the problem, please report the issue on GitHub.  
+
+#### On startup: java.lang.NoClassDefFoundError: com.sun.net.httpserver.HttpServer.
+This means you are running Spigot in a Java environment that does not include the Sun HTTP component library. WorldStream uses an HTTP Server that may not be included in all Java releases. To resolve this, run Spigot using an official Oracle Java JRE.
+
