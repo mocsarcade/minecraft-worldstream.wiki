@@ -1,4 +1,5 @@
 # JSON API v1
+When exporting a chunk, a group of chunks, or an entire world, WorldStream will represent ingame objects using this format. Use this page as a reference for parsing JSON received by your rendering client.
 
 ## World Format
 WorldStream represents a world as follows:
@@ -81,3 +82,30 @@ Torches (including redstone torches) will show `standing` as true whenever they 
 Crops will have a `growth` value, which is an integer ranging from 0 to 7 to indicate the number of growth stages progressed through. 0 is newly-planted, up to 7 being fully-grown for wheat, and 3 being fully-grown for every other crop.
 
 ## Entity Format
+
+Each entity will be represented as a JSON object using various pieces of data that describe it. All entities have a unique `id` which is sent in order to identify the entity later if someone removes it.  
+All entities will have `position` and `rotation` as well. Note that, because entities are not always constrained to a block space, position and rotation values are represented as doubles.  
+
+#### Paintings
+```js
+{
+"id": 1234,
+"type": "PAINTING",
+"position": {"x": 0, "y": 65.543, "z": 23.024},
+"rotation": {"h": 225.53, "v": 0.0},
+"art": "DONKEYKONG",
+}
+```
+Paintings will have an `art` value that shows a string representing the picture in-question. These come from enum constants in the Spigot API.  
+
+#### Item Frames
+```js
+{
+"id": 1234,
+"type": "ITEMFRAME",
+"position": {"x": 0, "y": 65.543, "z": 23.024},
+"rotation": {"h": 225.53, "v": 0.0},
+"itemtype": "264",
+}
+```
+Item Frames have an `itemtype` value which represents the block or item ID inside the frame.
