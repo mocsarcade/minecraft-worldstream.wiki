@@ -1,5 +1,8 @@
 This is a list of commonly encountered problems with WorldStream.
 
+#### I'm trying to download a world, but the HTTP server isn't responding.
+This is (most likely) normal behavior. Exporting an entire world in one go takes a **long time** - upwards of 5 minutes for large worlds, which is why we do not recommend it. If you're having issues with large downloads, try doing it one chunk at a time.
+
 #### I get an "HTTP 400 Bad Request" error when downloading an area.  
 WorldStream returns this error whenever it is unable to parse a request properly. Double-check the format of your HTTP query for completeness and syntax.
 
