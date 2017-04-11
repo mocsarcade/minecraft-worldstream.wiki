@@ -1,4 +1,4 @@
-# Streaming World Changes with WebSockets
+# WorldStream WebSockets API v1
 WorldStream uses WebSockets full-duplex communication to stream updates in real time to your client or renderer.  
 While streaming, any changes to blocks in the area you're watching, will be sent as WebSockets messages in WorldStream's JSON format (see [JSON API v1](https://github.com/mocsarcade/worldstream/wiki/Output-(JSON-API-v1))).
 
