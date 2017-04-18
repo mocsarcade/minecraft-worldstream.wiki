@@ -9,3 +9,14 @@ All streamed updates will be in JSON format. To help your client program identif
 
 ## Client Commands
 WebSocket clients can send commands as messages to modify their session parameters.
+
+`[]` = required parameters  
+
+`status` - Dump the contents of your session variables and watchlist to the WebSockets stream.
+`user [username]` - Set the username that players will see you by in chat announcements.  
+`world [name]` - Set the world you want to stream. This will clear your watchlist.  
+`reset` - Clear your watchlist.  
+`watchworld` - Add all the chunks available in the current world to your watchlist.  
+`watch [cx] [cz]` - Add a chunk to your watchlist.  
+`unwatch [cx] [cz]` - Remove a chunk from your watchlist.  
+`get [cx] [cz]` - Get the current state of a chunk.  
